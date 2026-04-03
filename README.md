@@ -13,7 +13,7 @@ Este projeto serve como API para o aplicativo mobile [Achô!](https://github.com
 | **.NET 8** | Plataforma base |
 | **ASP.NET Core Web API** | Camada de apresentação (REST) |
 | **Entity Framework Core 8** | ORM / acesso a dados |
-| **SQL Server** | Banco de dados relacional |
+| **PostgreSQL (Supabase)** | Banco de dados relacional |
 | **Firebase Authentication** | Autenticação de usuários (gerenciada no frontend) |
 | **JWT Bearer** | Validação de tokens Firebase na API |
 | **Swagger / Swashbuckle** | Documentação interativa da API |
@@ -323,7 +323,7 @@ Herda de `DbContext` e expõe os seguintes `DbSet`:
 | Pacote | Versão |
 |---|---|
 | `Microsoft.EntityFrameworkCore` | 8.0.11 |
-| `Microsoft.EntityFrameworkCore.SqlServer` | 8.0.11 |
+| `Npgsql.EntityFrameworkCore.PostgreSQL` | 8.0.11 |
 | `Microsoft.EntityFrameworkCore.Tools` | 8.0.11 |
 
 ### Injeção de Dependência
@@ -383,8 +383,8 @@ Configuração no `appsettings.json`:
 
 | Ambiente | Banco | Connection String |
 |---|---|---|
-| Produção | `AchoDB` | `Server=localhost;Database=AchoDB;Trusted_Connection=True;TrustServerCertificate=True;` |
-| Development | `AchoDB_Dev` | `Server=localhost;Database=AchoDB_Dev;Trusted_Connection=True;TrustServerCertificate=True;` |
+| Produção | PostgreSQL (Supabase) | `Host=SEU_HOST_SUPABASE.supabase.co;Database=postgres;Username=postgres;Password=SUA_SENHA;SSL Mode=Require;Trust Server Certificate=true;` |
+| Development | PostgreSQL (Supabase) | `Host=SEU_HOST_SUPABASE.supabase.co;Database=postgres;Username=postgres;Password=SUA_SENHA;SSL Mode=Require;Trust Server Certificate=true;` |
 
 ### URLs da API
 
@@ -400,7 +400,7 @@ Configuração no `appsettings.json`:
 ### Pré-requisitos
 
 - **.NET 8 SDK** ou superior
-- **SQL Server** (local ou remoto)
+- **PostgreSQL** (via Supabase ou local)
 - **Projeto Firebase** com Authentication habilitado
 
 ### Setup
@@ -412,13 +412,16 @@ dotnet restore
 # 2. Configurar o Firebase Project ID em appsettings.Development.json
 #    Substitua "SEU_FIREBASE_PROJECT_ID" pelo ID do seu projeto Firebase
 
-# 3. Ajustar a connection string em appsettings.Development.json (se necessário)
+# 3. Configurar a connection string do Supabase em appsettings.Development.json
+#    Substitua "SEU_HOST_SUPABASE.supabase.co" e "SUA_SENHA" pelas credenciais do Supabase
 
-# 4. Criar o banco de dados via migrations
+# 4. Ajustar a connection string em appsettings.Development.json (se necessário)
+
+# 5. Criar o banco de dados via migrations
 dotnet ef migrations add InitialCreate --project src/Acho.Infrastructure --startup-project src/Acho.Api
-dotnet ef database update --project src/Acho.Infrastructure --startup-project src/Acho.Api
+dotenv ef database update --project src/Acho.Infrastructure --startup-project src/Acho.Api
 
-# 5. Executar a API
+# 6. Executar a API
 dotnet run --project src/Acho.Api
 ```
 
