@@ -1,0 +1,6 @@
+﻿<Solution>
+  <Project Path="src\Acho.Domain\Acho.Domain.csproj" />
+  <Project Path="src\Acho.Application\Acho.Application.csproj" />
+  <Project Path="src\Acho.Infrastructure\Acho.Infrastructure.csproj" />
+  <Project Path="src\Acho.Api\Acho.Api.csproj" />
+</Solution>
