@@ -18,21 +18,21 @@ builder.Services.AddSwaggerGen(options =>
     });
 });
 
-// Firebase JWT Authentication
-var firebaseProjectId = builder.Configuration["Firebase:ProjectId"];
+// Supabase JWT Authentication
+var supabaseProjectRef = builder.Configuration["Supabase:ProjectRef"];
 
 builder.Services
     .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {
-        options.Authority = $"https://securetoken.google.com/{firebaseProjectId}";
+        options.Authority = $"https://{supabaseProjectRef}.supabase.co/auth/v1";
         options.TokenValidationParameters = new TokenValidationParameters
         {
             ValidateIssuer = true,
-            ValidIssuer = $"https://securetoken.google.com/{firebaseProjectId}",
-            ValidateAudience = true,
-            ValidAudience = firebaseProjectId,
-            ValidateLifetime = true
+            ValidIssuer = $"https://{supabaseProjectRef}.supabase.co/auth/v1",
+            ValidateAudience = false, // Supabase não usa audience fixa
+            ValidateLifetime = true,
+            ValidateIssuerSigningKey = true
         };
     });
 
